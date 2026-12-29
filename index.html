@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ريم السند | Reem Alsanad</title>
+<meta name="description" content="بورتفوليو ريم السند، أخصائي تواصل داخلي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* خط الهوية: الملف fonts/sf-nizar.otf (اسمه حساس لحالة الأحرف على Netlify) */
+@font-face{
+  font-family:'Sultan Nizar Pro';
+  src:url('./fonts/sf-nizar.otf') format('opentype');
+  font-display:swap;
+}
+:root{
+  color-scheme:dark;
+  --bg:#0B0A0C; --accent-gold:#C8A96E; --text:#F4F1EA; --muted:#9E9990; --line:rgba(255,255,255,.12);
+  --edge:rgba(255,255,255,.12); --shadow:0 10px 24px rgba(0,0,0,.35);
+  --ar:'IBM Plex Sans Arabic',Tahoma,sans-serif; --en:'Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--en),var(--ar);line-height:1.6}
+[hidden]{display:none!important}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.wrap{width:min(920px,100% - 40px);margin-inline:auto}
+header{text-align:center;padding:calc(56px + env(safe-area-inset-top)) 0 36px}
+.brand-ar{font-family:'Sultan Nizar Pro',var(--ar);color:var(--accent-gold)}
+h1{font-size:clamp(2.4rem,9vw,4rem);font-weight:400;line-height:1.6}
+.en{font-family:var(--en);direction:ltr;color:var(--muted);font-weight:300}
+.brand-en{color:var(--accent-gold);font-family:'Sultan Nizar Pro','Inter',sans-serif;font-size:clamp(1.3rem,4.5vw,1.8rem);line-height:1.6;margin-top:4px}
+.role{color:var(--text)}
+.namerow{display:flex;justify-content:center;align-items:center;gap:clamp(16px,4vw,40px);margin-bottom:24px}
+.orn{width:clamp(72px,13vw,120px);flex:none;color:var(--accent-gold);opacity:.38}
+.orn.flip{transform:scaleX(-1)}
+@media(max-width:600px){.orn{display:none}}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px 26px;border:1px solid rgba(255,255,255,.28);border-radius:999px;text-decoration:none;transition:background .2s}
+.pill:hover{background:rgba(255,255,255,.08)}
+
+/* المجلدات 2×2 */
+.folders{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 18px;padding:30px 0 80px;max-width:640px;margin-inline:auto}
+.folder{position:relative;aspect-ratio:5/7;border-radius:0 16px 16px 16px;background:linear-gradient(180deg,var(--a),var(--b));border:1px solid var(--edge);display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:12px;padding:8%;text-align:start;color:var(--text);box-shadow:var(--shadow);transition:transform .2s}
+.folder::before{content:"";position:absolute;bottom:100%;left:0;width:40%;height:16px;background:var(--a);border-radius:14px 14px 0 0}
+.folder:hover{transform:translateY(-4px)}
+.folder strong{position:relative;color:var(--text);font-family:var(--ar);font-weight:600;font-size:clamp(.9rem,3.2vw,1.25rem);line-height:1.6}
+.arrow{position:relative;align-self:flex-start;flex:none;width:clamp(34px,9vw,46px);aspect-ratio:1;border-radius:50%;background:#0E0E10;display:grid;place-items:center;font-size:16px}
+
+/* داخل المجلد */
+#view{padding:24px 0 80px;min-height:60vh}
+#back{margin-bottom:24px}
+h2{font-family:var(--ar);font-weight:600;font-size:clamp(1.3rem,5vw,2rem);border-top:6px solid color-mix(in srgb,var(--a) 75%,#fff);padding-top:14px;margin-bottom:28px}
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;max-width:720px;margin-inline:auto}
+.project{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;justify-items:center}
+.project h3{justify-self:start;white-space:normal;font-weight:300;font-size:1.25rem}
+.project img,.project video{display:block;max-width:100%;max-height:80vh;border-radius:14px;border:1px solid var(--edge);box-shadow:var(--shadow)}
+.project video{width:100%;background:#000}
+.project iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}
+.project p{color:var(--muted);padding:32px 0;text-align:center;overflow-wrap:anywhere}
+.cvbox{background:linear-gradient(180deg,#234B3A,#162E24);color:var(--text);border:1px solid var(--edge);box-shadow:var(--shadow);border-radius:14px;padding:64px 20px;text-align:center}
+.cvbox .pill{border-color:var(--text);background:var(--text);color:#151515;font-weight:500}
+
+footer{border-top:1px solid var(--line);text-align:center;padding:80px 0 calc(80px + env(safe-area-inset-bottom))}
+footer .pill{border-color:rgba(244,241,234,.4)}
+footer p{color:var(--accent-gold);font-family:'Sultan Nizar Pro',var(--ar);line-height:1.9;font-size:clamp(1.15rem,4vw,1.6rem);font-weight:300;margin-bottom:30px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+bdi{overflow-wrap:anywhere}
+@media(max-width:420px){.folders{gap:34px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<style>
+.media-grid, .gallery-grid, .project-media, .modal-media {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 16px;
+align-items: center;
+}
+.media-grid video, .media-grid img,
+.gallery-grid video, .gallery-grid img,
+.project-media video, .project-media img,
+.modal-media video, .modal-media img {
+width: 100%;
+height: auto;
+border-radius: 12px;
+}
+</style>
+<style id="media-row-fix">
+.media-row {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 16px;
+align-items: center;
+}
+.media-row > video,
+.media-row > img,
+.media-row > iframe {
+width: 100%;
+height: auto;
+border-radius: 12px;
+}
+@media (max-width: 767px) {
+.media-row {
+grid-template-columns: 1fr;
+}
+}
+</style>
+<style id="image-ratio">
+/* شبكة الوسائط المتجاوبة */
+.list{max-width:920px}
+.project .media-row{display:grid;width:100%;justify-self:stretch;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:center}
+.project .media-row:has(> :nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+.project .media-row > img,.project .media-row > iframe{width:100%;height:180px;max-height:180px;object-fit:contain;border-radius:10px;background:#16181a}
+/* الفيديو بأبعاده الطبيعية: بلا إطار فارغ ولا تمطيط */
+.project .media-row > video{display:block;justify-self:center;width:auto;height:auto;max-width:100%;max-height:360px;margin:0 auto;background:transparent;border-radius:12px;overflow:hidden}
+.project .media-row > video:only-child{grid-column:1/-1}
+.project .media-row > img{cursor:zoom-in}
+@media (max-width:767px){
+.project .media-row,.project .media-row:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.project .media-row > img,.project .media-row > iframe{height:140px;max-height:140px}
+}
+/* عارض الصور بالحجم الكامل */
+#lightbox{width:100%;height:100%;max-width:100%;max-height:100%;border:0;padding:64px 12px 12px;background:rgba(11,10,12,.96);color:var(--text);overflow:auto}
+#lightbox[open]{display:flex}
+#lightbox img{margin:auto;max-width:100%;max-height:100%;cursor:zoom-in}
+#lightbox img.full{max-width:none;max-height:none;cursor:zoom-out}
+#lightbox button{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;background:#12161a}
+</style>
+<style id="bio-card-style">
+.bio-card{max-width:640px;margin-inline:auto;padding:28px 36px;text-align:center;border-radius:14px;border:1px solid rgba(212,175,115,.35);background:linear-gradient(180deg,rgba(212,175,115,.16),rgba(140,105,65,.04));box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.bio-card .role{color:#EBD9B4;font-weight:600;font-size:1.2rem}
+.bio-card .en{color:#D9CBB0}
+.bio-card .bio{color:#F4F1EA;font-weight:300;line-height:2;margin-top:16px;padding-top:16px;border-top:1px solid rgba(212,175,115,.25)}
+.bio-card .bio-sign{display:block;margin-top:12px;font-family:'Sultan Nizar Pro',var(--ar);color:#EBD9B4;font-size:clamp(1.15rem,4vw,1.35rem);font-weight:400}
+</style>
+<style id="cv-style">
+.cvbox{padding:24px 16px;border-color:rgba(212,175,115,.35)}
+.cvbox .links{margin-bottom:20px}
+.cvbox .pill{background:transparent;color:#EBD9B4;border-color:rgba(212,175,115,.6)}
+.cvbox .pill.gold{background:var(--accent-gold);border-color:var(--accent-gold);color:#151515;font-weight:600}
+.cvframe{display:block;width:100%;height:75vh;border:1px solid rgba(212,175,115,.35);border-radius:14px;background:#12161a}
+</style>
+</head>
+<body>
+
+<div id="page">
+<header class="wrap">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="najdi" viewBox="0 0 120 48" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+      <path d="M0 8H120M0 40H120"/>
+      <path d="M8 40L18 24L28 40M36 40L46 24L56 40M64 40L74 24L84 40M92 40L102 24L112 40"/>
+      <path d="M13 8L18 16L23 8M41 8L46 16L51 8M69 8L74 16L79 8M97 8L102 16L107 8"/>
+      <path d="M32 21v6M29 24h6M60 21v6M57 24h6M88 21v6M85 24h6"/>
+    </symbol>
+  </svg>
+  <div class="namerow">
+    <svg class="orn" viewBox="0 0 120 48" aria-hidden="true"><use href="#najdi"/></svg>
+    <div>
+      <h1 class="brand-ar">ريم السند</h1>
+      <p class="en brand-en">Reem Alsanad</p>
+    </div>
+    <svg class="orn flip" viewBox="0 0 120 48" aria-hidden="true"><use href="#najdi"/></svg>
+  </div>
+  <div class="bio-card">
+    <p class="role">أخصائي تواصل داخلي</p>
+    <p class="en">Internal Communications Specialist</p>
+    <p class="bio">بكالوريوس علاقات عامة بمرتبة الشرف الأولى من جامعة الإمام محمد بن سعود الإسلامية<br>
+    من الفكرة إلى التخطيط والتنفيذ الكامل أحوّل المبادرات داخل بيئة العمل إلى تجارب تترك أثراً<span class="bio-sign">هنا جانب من أعمالي</span></p>
+  </div>
+  <span id="contactBtn" hidden></span>
+</header>
+
+<main class="wrap">
+  <nav class="folders" id="folders" aria-label="المجلدات"></nav>
+  <section id="view" hidden>
+    <button class="pill" id="back">رجوع</button>
+    <h2 id="orgTitle" tabindex="-1"></h2>
+    <div id="content"></div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <p>تجارب صنعت الخبرة، وأفكار تفتح آفاقاً جديدة</p>
+    <div class="links">
+      <a class="pill" href="tel:+966567700120"><bdi dir="ltr">0567700120</bdi></a>
+      <a class="pill" href="mailto:alsanad.reem@gmail.com"><bdi dir="ltr">alsanad.reem@gmail.com</bdi></a>
+    </div>
+  </div>
+</footer>
+</div>
+
+<dialog id="lightbox" aria-label="عرض الصورة">
+  <button class="pill" id="lbClose">إغلاق</button>
+  <img id="lbImg" alt="">
+</dialog>
+
+<script>
+/* ============ تعديل المحتوى ============
+   أضيفي وسائط كل مشروع بين القوسين [ ] وافصلي بينها بفاصلة:
+   صورة:          {type:"image",   src:"media/photo1.jpg"}
+   يوتيوب:        {type:"youtube", src:"https://youtu.be/XXXXXXXXXXX"}
+   فيديو مباشر:   {type:"mp4",     src:"media/video.mp4"}
+   مثال:
+   {name:"السينما", cover:"media/cinema.jpg", media:[
+       {type:"image", src:"media/cinema-1.jpg"},
+       {type:"youtube", src:"https://youtu.be/XXXXXXXXXXX"}
+   ]},
+   ======================================= */
+const portfolioData = [
+  { name:"روتس", colors:["#7D5244","#4A3129"], projects:[
+    {name:"إعداد وتنفيذ تجربة تهيئة الموظف الجديد (نوّرت مكانك)", file:"roots-onboarding", type:"images", cover:"", media:[
+      {type:"image", src:"media/roots-onboarding-1.png"},
+      {type:"image", src:"media/roots-onboarding-3.jpeg"},
+    ]},
+    {name:"مبادرة صوت الموظف", file:"roots-employee-voice", type:"images", cover:"", media:[
+      {type:"image", src:"media/roots-employee-voice-1.PNG"},
+      {type:"image", src:"media/roots-employee-voice-2.JPG"},
+    ]},
+    {name:"السينما", file:"roots-cinema", type:"mixed", cover:"", media:[
+      {type:"mp4", src:"media/roots-cinema.mp4"},
+      {type:"image", src:"media/roots-cinema.PNG"},
+    ]},
+    {name:"اليوم العالمي للرجل", file:"roots-mens-day", type:"mixed", cover:"", media:[
+      {type:"mp4", src:"media/roots-mens-day.mp4"},
+      {type:"image", src:"media/roots-mens-day.PNG"},
+    ]},
+    {name:"دورة تدريبية", file:"roots-training", type:"images", cover:"", media:[
+      {type:"image", src:"media/roots-training-1.PNG"},
+      {type:"image", src:"media/roots-training-2.JPG"},
+      {type:"image", src:"media/roots-training-3.JPG"},
+    ]},
+    {name:"اليوم العالمي للقهوة", file:"roots-coffee-day", type:"mixed", cover:"", media:[
+      {type:"mp4", src:"media/roots-coffee.mp4"},
+      {type:"image", src:"media/roots-coffee.jpeg"},
+    ]},
+    {name:"اليوم الوطني", file:"roots-national-day", type:"mixed", cover:"", media:[
+      {type:"mp4", src:"media/roots-national-day.mp4"},
+      {type:"image", src:"media/roots-national-day.PNG"},
+    ]},
+    {name:"اليوم الصحي", file:"roots-health-day", type:"mixed", cover:"", media:[
+      {type:"mp4", src:"media/roots-health-day.mp4"},
+      {type:"image", src:"media/roots-health-day.PNG"},
+    ]},
+    {name:"صيف روتس", file:"roots-summer", type:"mixed", cover:"", media:[
+      {type:"mp4", src:"media/roots-summer-teaser.mp4"},
+      {type:"image", src:"media/roots-summer-teaser.PNG"},
+      {type:"mp4", src:"media/roots-summer-1.mp4"},
+      {type:"image", src:"media/roots-summer-1.PNG"},
+      {type:"mp4", src:"media/roots-summer-2.mp4"},
+      {type:"mp4", src:"media/roots-summer-3.mp4"},
+    ]},
+    {name:"اليوم العالمي للشوكولاتة", file:"roots-chocolate-day", type:"mixed", cover:"", media:[
+      {type:"mp4", src:"media/roots-chocolate-day.mp4"},
+      {type:"image", src:"media/roots-chocolate-day.PNG"},
+    ]},
+    {name:"مسابقة تحدي توقعات كأس العالم", file:"roots-worldcup", type:"images", cover:"", media:[
+      {type:"image", src:"media/roots-worldcup-1.jpeg"},
+      {type:"image", src:"media/roots-worldcup-2.jpeg"},
+      {type:"image", src:"media/roots-worldcup-3.JPG"},
+    ]},
+    {name:"عيد الأضحى", file:"roots-eid-adha", type:"mixed", cover:"", media:[
+      {type:"mp4", src:"media/roots-eid.mp4"},
+      {type:"image", src:"media/roots-eid.PNG"},
+    ]},
+  ]},
+  { name:"هيئة الهلال الاحمر السعودي", colors:["#5E1522","#3A0D16"], projects:[
+    {name:"اليوم العالمي للطفل", file:"rc-childrens-day", type:"video", cover:"", media:[
+      {type:"mp4", src:"media/srca-world-childrens-day.mp4"},
+    ]},   // روابط يوم الطفل
+    {name:"شتوية الهلال الأحمر السعودي", file:"rc-winter", type:"images", cover:"", media:[
+      {type:"image", src:"media/srca-winter-1.jpg"},
+      {type:"image", src:"media/srca-winter-2.jpeg"},
+      {type:"image", src:"media/srca-winter-3.jpeg"},
+      {type:"image", src:"media/srca-winter-4.jpg"},
+    ]}, // روابط الشتوية
+    {name:"برنامج طويق - القناة السعودية الأولى", file:"rc-tuwaiq", type:"images", cover:"", media:[
+      {type:"image", src:"media/srca-tuwaiq-saudi-tv-1.jpg"},
+      {type:"image", src:"media/srca-tuwaiq-saudi-tv-2.jpg"},
+    ]}, // رابط البرنامج
+    {name:"اليوم العالمي للسمنة", file:"rc-obesity-day", type:"images", cover:"", media:[
+      {type:"image", src:"media/srca-world-obesity-day-1.JPG"},
+      {type:"image", src:"media/srca-world-obesity-day-2.jpg"},
+      {type:"image", src:"media/srca-world-obesity-day-3.jpg"},
+      {type:"image", src:"media/srca-world-obesity-day-4.jpg"},
+    ]},  // روابط يوم السمنة
+    {name:"يوم التأسيس", file:"rc-founding-day", type:"images", cover:"", media:[
+      {type:"image", src:"media/srca-founding-day-1.jpeg"},
+      {type:"image", src:"media/srca-founding-day-2.jpeg"},
+      {type:"image", src:"media/srca-founding-day-3.jpeg"},
+      {type:"image", src:"media/srca-founding-day-4.jpeg"},
+    ]},           // روابط يوم التأسيس
+    {name:"الحفل السنوي", file:"rc-annual", type:"video", cover:"", media:[
+      {type:"mp4", src:"media/srca-annual-ceremony.mp4"},
+    ]},          // روابط الحفل
+    {name:"فيديو اليوم العالمي للتطوع", file:"rc-volunteer-day", type:"images", cover:"", media:[
+      {type:"image", src:"media/srca-world-volunteer-day-1.jpg"},
+      {type:"image", src:"media/srca-world-volunteer-day-2.jpg"},
+    ]} // رابط فيديو التطوع
+  ]},
+  { name:"الهيئة السعودية للمدن الصناعية و مناطق التقنية", colors:["#194A52","#0F2D33"], projects:[
+    {name:"يوم التأسيس", file:"modon-founding-day", type:"images", cover:"", media:[
+      {type:"image", src:"media/modon-founding-day-1.JPG"},
+      {type:"image", src:"media/modon-founding-day-2.JPG"},
+      {type:"image", src:"media/modon-founding-day-3.JPG"},
+      {type:"image", src:"media/modon-founding-day-4.JPG"},
+    ]},           // روابط يوم التأسيس
+    {name:"يوم المرأة العالمي", file:"modon-womens-day", type:"images", cover:"", media:[
+      {type:"image", src:"media/modon-international-womens-day-1.JPG"},
+      {type:"image", src:"media/modon-international-womens-day-2.jpg"},
+      {type:"image", src:"media/modon-international-womens-day-3.jpeg"},
+    ]},    // روابط يوم المرأة
+    {name:"يوم البيتزا العالمي", file:"modon-pizza-day", type:"images", cover:"", media:[
+      {type:"image", src:"media/modon-world-pizza-day-1.JPG"},
+      {type:"image", src:"media/modon-world-pizza-day-2.jpg"},
+    ]},   // روابط يوم البيتزا
+    {name:"الحفل السنوي", file:"modon-annual", type:"images", cover:"", media:[
+      {type:"image", src:"media/modon-annual-event-1.jpeg"},
+      {type:"image", src:"media/modon-annual-event-2.JPG"},
+      {type:"image", src:"media/modon-annual-event-3.JPG"},
+    ]},           // روابط الحفل
+    {name:"مبادرة صنع في السعودية", file:"modon-made-in-saudi", type:"images", cover:"", media:[
+      {type:"image", src:"media/modon-made-in-saudi-1.jpeg"},
+      {type:"image", src:"media/modon-made-in-saudi-2.jpeg"},
+    ]},
+  ]},
+  { name:"السيرة الذاتية", colors:["#234B3A","#162E24"], cv:"media/Reem%20Alsanad_PR.pdf" } // ملف السيرة داخل مجلد media
+];
+
+const $ = id => document.getElementById(id);
+function el(tag, props = {}, ...kids){
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids);
+  return n;
+}
+const paint = (n, c) => { n.style.setProperty("--a", c[0]); n.style.setProperty("--b", c[1]); };
+const ytId = s => (s.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/) || [, s])[1];
+
+portfolioData.forEach((org, i) => {
+  const b = el("button", {className:"folder", onclick: () => location.hash = "folder-" + (i + 1)},
+    el("strong", {textContent: org.name}),
+    el("span", {className:"arrow", textContent:"↗\uFE0E", ariaHidden:"true"}));
+  paint(b, org.colors);
+  $("folders").append(b);
+});
+
+// مشاريع بلا روابط تستخدم media/<file>.mp4 تلقائياً
+const mediaOf = p => p.media.length ? p.media : [{type:"mp4", src:`media/${p.file}.mp4`}];
+
+function mediaItem(p, m){
+  if (m.type === "youtube") return el("iframe", {src:`https://www.youtube.com/embed/${ytId(m.src)}?playsinline=1&rel=0`, title:p.name, loading:"lazy", allow:"encrypted-media; picture-in-picture; fullscreen", allowFullscreen:true, referrerPolicy:"strict-origin-when-cross-origin"});
+  const video = m.type === "mp4";
+  const node = video ? el("video", {controls:true, preload:"metadata"}) : el("img", {alt:p.name, loading:"lazy"});
+  if (video) node.setAttribute("playsinline", "");
+  node.onerror = () => node.replaceWith(el("p", {textContent:`تعذّر تحميل الملف: ${m.src}`}));
+  if (!video) node.tabIndex = 0;
+  node.src = video ? m.src + "#t=0.1" : m.src;
+  return node;
+}
+
+// اسم المشروع ثم وسائطه مباشرة
+const section = p => el("article", {className:"project"},
+  el("h3", {textContent:p.name}),
+  ...[el("div", {className: "media-row"}, ...mediaOf(p).map(m => mediaItem(p, m)))]);
+
+function route(){
+  const org = portfolioData[location.hash.replace("#folder-", "") - 1];
+  document.querySelector("header").hidden = $("folders").hidden = !!org;
+  $("view").hidden = !org;
+  $("content").replaceChildren();
+  if (!org) return;
+  paint($("view"), org.colors);
+  $("orgTitle").textContent = org.name;
+  if (org.cv){
+    const view = el("a", {className:"pill", href:org.cv, target:"_blank", rel:"noopener", textContent:"عرض السيرة الذاتية"});
+    const frame = el("iframe", {className:"cvframe", src:org.cv, title:"معاينة السيرة الذاتية"});
+    $("content").append(el("div", {className:"cvbox"},
+      el("div", {className:"links"},
+        el("a", {className:"pill gold", href:org.cv, download:"Reem Alsanad_PR.pdf", textContent:"تحميل السيرة الذاتية (PDF)"}),
+        view),
+      frame));
+  } else {
+    $("content").append(el("div", {className:"list"}, ...org.projects.map(section)));
+  }
+  scrollTo({top:0, behavior:"instant"});
+  $("orgTitle").focus({preventScroll:true});
+}
+
+// تشغيل فيديو واحد فقط في كل مرة
+document.addEventListener("play", e => {
+  document.querySelectorAll("video").forEach(v => v !== e.target && v.pause());
+}, true);
+
+$("back").onclick = () => {
+  try { history.pushState("", "", location.pathname); }
+  catch (e) { location.hash = ""; } // بديل آمن عند فتح الملف من الجهاز
+  route();
+};
+$("contactBtn").onclick = () => $("contact").scrollIntoView();
+addEventListener("hashchange", route);
+addEventListener("popstate", route);
+route();
+
+// تكبير الصور: الضغط يفتح الصورة، والضغط عليها مرة أخرى يعرضها بحجمها الأصلي
+const lb = $("lightbox"), lbImg = $("lbImg");
+function zoom(e){
+  if (!e.target.matches(".project .media-row > img")) return;
+  lbImg.src = e.target.src;
+  lbImg.alt = e.target.alt;
+  lbImg.classList.remove("full");
+  lb.showModal();
+}
+document.addEventListener("click", zoom);
+document.addEventListener("keydown", e => { if (e.key === "Enter") zoom(e); });
+lbImg.onclick = () => lbImg.classList.toggle("full");
+lb.onclick = e => { if (e.target === lb) lb.close(); };
+$("lbClose").onclick = () => lb.close();
+addEventListener("hashchange", () => lb.close());
+</script>
+</body>
+</html>
