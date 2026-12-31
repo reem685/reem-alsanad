@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -122,6 +123,23 @@ grid-template-columns: 1fr;
 .project .media-row,.project .media-row:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .project .media-row > img,.project .media-row > iframe{height:140px;max-height:140px}
 }
+/* صيف روتس: خمسة عناصر في الصف الأول، ثم الفيديوهان */
+.project .media-row:has(> [src*="roots-summer"]){grid-template-columns:repeat(10,minmax(0,1fr))}
+.project .media-row:has(> [src*="roots-summer"]) > *{grid-column:span 2}
+.project .media-row:has(> [src*="roots-summer"]) > :nth-child(n+6){grid-column:span 5}
+.project .media-row:has(> [src*="roots-summer"]) > img{height:240px;max-height:240px}
+.project .media-row:has(> [src*="roots-summer"]) > video{max-height:240px}
+@media (max-width:767px){
+/* على الجوال: 2 ثم 3 ثم الفيديوهان */
+.project .media-row:has(> [src*="roots-summer"]){grid-template-columns:repeat(6,minmax(0,1fr))}
+.project .media-row:has(> [src*="roots-summer"]) > :nth-child(-n+2),.project .media-row:has(> [src*="roots-summer"]) > :nth-child(n+6){grid-column:span 3}
+.project .media-row:has(> [src*="roots-summer"]) > :nth-child(n+3):nth-child(-n+5){grid-column:span 2}
+.project .media-row:has(> [src*="roots-summer"]) > img{height:150px;max-height:150px}
+.project .media-row:has(> [src*="roots-summer"]) > video{max-height:220px}
+}
+/* فيديوها الصف الثاني متجاوران في المنتصف */
+.project .media-row:has(> [src*="roots-summer"]) > video:nth-child(6){justify-self:end;margin:0}
+.project .media-row:has(> [src*="roots-summer"]) > video:nth-child(7){justify-self:start;margin:0}
 /* عارض الصور بالحجم الكامل */
 #lightbox{width:100%;height:100%;max-width:100%;max-height:100%;border:0;padding:64px 12px 12px;background:rgba(11,10,12,.96);color:var(--text);overflow:auto}
 #lightbox[open]{display:flex}
@@ -224,8 +242,7 @@ const portfolioData = [
       {type:"mp4", src:"media/roots-cinema.mp4"},
       {type:"image", src:"media/roots-cinema.PNG"},
     ]},
-    {name:"اليوم العالمي للرجل", file:"roots-mens-day", type:"mixed", cover:"", media:[
-      {type:"mp4", src:"media/roots-mens-day.mp4"},
+    {name:"اليوم العالمي للرجل", file:"roots-mens-day", type:"images", cover:"", media:[
       {type:"image", src:"media/roots-mens-day-1.PNG"},
       {type:"image", src:"media/roots-mens-day-2.JPG"},
     ]},
@@ -247,14 +264,15 @@ const portfolioData = [
       {type:"image", src:"media/roots-health-day-3.jpeg"},
     ]},
     {name:"صيف روتس", file:"roots-summer", type:"mixed", cover:"", media:[
-      {type:"mp4", src:"media/roots-summer-teaser.mp4"},
       {type:"image", src:"media/roots-summer-teaser.PNG"},
-      {type:"mp4", src:"media/roots-summer-1.mp4"},
+      {type:"mp4", src:"media/roots-summer-teaser.mp4"},
       {type:"image", src:"media/roots-summer-1.PNG"},
-      {type:"mp4", src:"media/roots-summer-3.mp4"},
+      {type:"image", src:"media/roots-summer-2.jpeg"},
+      {type:"image", src:"media/roots-summer-3.jpeg"},
+      {type:"mp4", src:"media/roots-summer-1.mp4"},
+      {type:"mp4", src:"media/roots-summer-4.mp4"},
     ]},
-    {name:"اليوم العالمي للشوكولاتة", file:"roots-chocolate-day", type:"mixed", cover:"", media:[
-      {type:"mp4", src:"media/roots-chocolate-day.mp4"},
+    {name:"اليوم العالمي للشوكولاتة", file:"roots-chocolate-day", type:"images", cover:"", media:[
       {type:"image", src:"media/roots-chocolate-day-1.PNG"},
       {type:"image", src:"media/roots-chocolate-day-2.jpeg"},
     ]},
